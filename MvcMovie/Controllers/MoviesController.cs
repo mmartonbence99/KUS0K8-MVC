@@ -157,6 +157,9 @@ public class MoviesController : Controller
     }
 
     // POST: MOVIES/Delete/5
+    // The GET Delete method only shows a confirmation page; it doesn't delete anything.
+    // This POST method does the actual delete. ActionName("Delete") maps it to /Movies/Delete,
+    // because two C# methods can't have the same name and parameters.
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)
